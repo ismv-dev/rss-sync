@@ -1,0 +1,26 @@
+#!/sbin/openrc-run
+
+name="rss-syncd"
+description="Daemon de actualizacion de base de datos de noticias RSS"
+
+# Ruta al ejecutable y argumentos
+command="/opt/rss-sync/target/release/rss-sync"
+pidfile="/run/${RC_SVCNAME}.pid"
+ENV_FILE="/opt/rss-sync/.env"
+output_log="/otp/rss-sync/logs/newsdb-d.log"
+error_log="/opt/rss-sync/logs/newsdb-d.err"
+
+# Forzar ejecución en segundo plano si el binario no lo hace por sí mismo
+command_background="yes"
+
+depend() {
+    need net
+    after firewall
+}
+
+start_pre() {
+    if [ -f "$ENV_FILE" ]; then
+        # Exportar cada variable al entorno del servicio
+        export $(grep -v '^#' "$ENV_FILE" | xargs)
+    fi
+}
