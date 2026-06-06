@@ -1,0 +1,17 @@
+# /etc/systemd/system/rss-syncd.service
+
+[Unit]
+Description=Daemon de actualizacion de base de datos NewsDB
+After=network.target firewall.target
+
+[Service]
+Type=simple
+ExecStart=/opt/rss-sync/target/release/rss-sync
+EnvironmentFile=/opt/rss-sync/.env
+PIDFile=/run/rss-syncd.pid
+StandardOutput=append:/var/log/rss-sync.log
+StandardError=append:/var/log/rss-sync.err
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

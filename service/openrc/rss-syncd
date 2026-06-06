@@ -7,8 +7,8 @@ description="Daemon de actualizacion de base de datos de noticias RSS"
 command="/opt/rss-sync/target/release/rss-sync"
 pidfile="/run/${RC_SVCNAME}.pid"
 ENV_FILE="/opt/rss-sync/.env"
-output_log="/otp/rss-sync/logs/newsdb-d.log"
-error_log="/opt/rss-sync/logs/newsdb-d.err"
+output_log="/otp/rss-sync/logs/rss-sync.log"
+error_log="/opt/rss-sync/logs/rss-sync.err"
 
 # Forzar ejecución en segundo plano si el binario no lo hace por sí mismo
 command_background="yes"
